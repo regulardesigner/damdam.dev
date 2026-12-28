@@ -1,0 +1,1 @@
+import{P as e,X as r,q as n,t}from"#entry";var i=Object.assign(t({},[[`render`,function(t,i){return n(),e(`thead`,null,[r(t.$slots,`default`)])}]]),{__name:`ProseThead`});export{i as default};

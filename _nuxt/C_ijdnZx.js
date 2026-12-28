@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{G as e,I as t,P as n,dt as r,j as i,ot as a,pt as o,q as s}from"#entry";var c={id:`website-themes`},l=[`checked`],u={__name:`ThemesCheckbox`,setup(u){let d=a(!1);e(()=>{d.value=localStorage.getItem(`theme`)===`dark`});function f(){d.value=!d.value,localStorage.setItem(`theme`,d.value?`dark`:`light`)}return(e,a)=>(s(),n(`label`,c,[i(`input`,{id:`theme-toggle`,type:`checkbox`,checked:r(d),onChange:f},null,40,l),t(` `+o(r(d)?`Dark`:`Light`)+` theme `,1)]))}};export{u as t};

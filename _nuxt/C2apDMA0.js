@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{L as e,P as i,X as n,q as r,t}from"#entry";import{t as a}from"./C_ijdnZx.js";var o={},s={class:`default`},c=t(o,[[`render`,function(t,o){return r(),i(`div`,s,[e(a),n(t.$slots,`default`)])}]]);export{c as default};
