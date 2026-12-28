@@ -1,43 +1,39 @@
 <template>
   <div>
-    <navigation />
+    <Navigation />
     <ul class="articles-list">
-      <li v-for="article in articles" :key="article.slug" class="article">
-        <nuxt-link class="article-link" :to="{ name: 'blog-slug', params: { slug: article.slug }}">
+      <li v-for="article in articles" :key="article.path" class="article">
+        <NuxtLink class="article-link" :to="article.path.replace('/articles', '/blog')">
           <h2 class="title">{{ article.title }}</h2>
           <p class="description">&#10149; {{ article.description }}</p>
-        </nuxt-link>
+        </NuxtLink>
       </li>
     </ul>
   </div>
 </template>
 
-<script>
-export default {
+<script setup>
+definePageMeta({
   layout: 'blog',
+})
 
-  async asyncData({ $content, params }) {
-    const articles = await $content('articles')
-    .only(['title', 'description', 'slug'])
-    .sortBy('createdAt', 'desc')
-    .fetch()
+const route = useRoute()
 
-    return {
-      articles
-    }
-  },
+const { data: articles } = await useAsyncData('blog-list', () =>
+  queryCollection('articles')
+    .select('title', 'description', 'path', 'publication_date')
+    .order('publication_date', 'DESC')
+    .all()
+)
 
-  head() {
-    return {
-      link: [
-        {
-          rel: 'canonical',
-          href: `https://www.damdam.dev${this.$route.path}`
-        }
-      ]
-    }
-  }
-}
+useHead({
+  link: [
+    {
+      rel: 'canonical',
+      href: `https://www.damdam.dev${route.path}`,
+    },
+  ],
+})
 </script>
 
 <style>

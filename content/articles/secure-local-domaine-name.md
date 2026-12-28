@@ -2,7 +2,7 @@
 title: My third blog post.
 description: third episodes are the worst 🧟!
 category: blog
-publication_date: 
+publication_date: ''
 ---
 
 ## How to set HTTPS for local development custom domain name with Nuxt.

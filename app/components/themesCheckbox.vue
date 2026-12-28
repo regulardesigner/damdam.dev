@@ -5,19 +5,16 @@
   </label>
 </template>
 
-<script>
-export default {
-  data() {
-    return {
-      isDarkTheme: localStorage.getItem('theme') === 'dark'
-    }
-  },
-  methods: {
-    toggleTheme() {
-      this.isDarkTheme = !this.isDarkTheme;
-      localStorage.setItem('theme', this.isDarkTheme ? 'dark' : 'light');
-    }
-  }
+<script setup>
+const isDarkTheme = ref(false)
+
+onMounted(() => {
+  isDarkTheme.value = localStorage.getItem('theme') === 'dark'
+})
+
+function toggleTheme() {
+  isDarkTheme.value = !isDarkTheme.value
+  localStorage.setItem('theme', isDarkTheme.value ? 'dark' : 'light')
 }
 </script>
 

@@ -2,7 +2,7 @@
   <nav class="prev-next-section">
     <NuxtLink
       v-if="prev"
-      :to="{ params: { slug: prev.slug } }"
+      :to="toPagePath(prev.path)"
       class="prev"
       :title="prev.title"
     >
@@ -11,7 +11,7 @@
     <span v-else>&nbsp;</span>
     <NuxtLink
       v-if="next"
-      :to="{ params: { slug: next.slug } }"
+      :to="toPagePath(next.path)"
       class="next"
       :title="next.title"
     >
@@ -21,19 +21,22 @@
   </nav>
 </template>
 
-<script>
-  export default {
-    props: {
-      prev: {
-        type: Object,
-        default: () => null
-      },
-      next: {
-        type: Object,
-        default: () => null
-      }
-    }
-  }
+<script setup>
+const props = defineProps({
+  prev: {
+    type: Object,
+    default: () => null,
+  },
+  next: {
+    type: Object,
+    default: () => null,
+  },
+})
+
+function toPagePath(path) {
+  if (!path) return '/'
+  return path.replace(/^\/articles/, '/blog')
+}
 </script>
 
 <style scoped>

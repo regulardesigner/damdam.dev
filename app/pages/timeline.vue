@@ -1,6 +1,6 @@
 <template>
   <div>
-    <navigation />
+    <Navigation />
     <main>
       <h1>Timeline</h1>
       <p>Here is the timeline</p>
@@ -36,15 +36,14 @@
   </div>
 </template>
 
-<script>
-export default {
+<script setup>
+definePageMeta({
   layout: 'blog',
-}
+})
 </script>
 
-<style>
+<style scoped>
 main {
   margin-top: 30vh;
 }
-
 </style>

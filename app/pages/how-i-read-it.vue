@@ -1,6 +1,6 @@
 <template>
   <div>
-    <navigation />
+    <Navigation />
     <main id="content-body">
       <h1>This is how I read it.</h1>
       <p class="description">Make a collection of
@@ -14,13 +14,13 @@
   </div>
 </template>
 
-<script>
-export default {
+<script setup>
+definePageMeta({
   layout: 'blog',
-}
+})
 </script>
 
-<style>
+<style scoped>
 main {
   margin-top: 30vh;
 }

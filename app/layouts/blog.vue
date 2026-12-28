@@ -1,14 +1,8 @@
 <template>
-    <div class="blog">
-      <nuxt/>
-    </div>
+  <div class="blog">
+    <slot />
+  </div>
 </template>
-
-<script>
-export default {
-
-}
-</script>
 
 <style>
 .blog {

@@ -1,8 +1,8 @@
 <template>
-    <div class="default">
-      <themes-checkbox />
-      <nuxt/>
-    </div>
+  <div class="default">
+    <ThemesCheckbox />
+    <slot />
+  </div>
 </template>
 
 <style>
@@ -78,6 +78,7 @@ h1,h2,h3,h4,h5,h6 {
 
 .text-current {
   letter-spacing: 0.05rem;
+  font-size: 1.5rem;
   font-weight: 400;
 }
 
@@ -110,35 +111,4 @@ h1,h2,h3,h4,h5,h6 {
     padding: 2rem 4rem;
   }
 }
-
-/*
-@media (min-width: 992px) {
-
-}
-
-@media (min-width: 1200px) {
-
-}
-*/
-
-/* smartphones, touchscreens */
-@media (hover: none) and (pointer: coarse) {
-    /* ... */
-}
-
-/* stylus-based screens */
-@media (hover: none) and (pointer: fine) {
-    /* ... */
-}
-
-/* Nintendo Wii controller, Microsoft Kinect */
-@media (hover: hover) and (pointer: coarse) {
-    /* ... */
-}
-
-/* mouse, touch pad */
-@media (hover: hover) and (pointer: fine) {
-    /* ... */
-}
-
 </style>
