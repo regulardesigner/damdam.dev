@@ -19,5 +19,9 @@
     "better-sqlite3@12.11.1": true,
     "esbuild@0.28.2": true,
     "fsevents@2.3.3": true
+  },
+  "overrides": {
+    "minimatch": "^11.0.29",
+    "tar": "^8.2.3"
   }
 }
